@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Гончаров М.О. Задача 1</title>
+  <style>
+    body {
+      background-color: #4e4e4e;
+      color: #cccccc;
+      font-size: 30px;
+    }
+  </style>
+</head>
+<body>
+<a class="button-link" href="index.html">Повернутися до початку</a>
+<p>Задача 1</p>
+<p id="length" class="lengths"></p>
+<form name="task1" onsubmit="compliments(); return false;" onreset="cancel()">
+  <label>Введіть скільки комлпіментів ви хочете отримати:</label>
+  <label>
+    <input type="number" name="number">
+  </label>
+  <input class="btn" type="submit" value="Отримати">
+  <input class="btn" type="reset" value="Скасувати">
+  <span id="res" class="result"></span>
+</form>
+
+<script>
+  let adjectives = ["чудовий", "неймовірний", "гарний", "розумний", "сміливий"];
+  let nouns = ["друг", "лідер", "талант", "герой", "майстер"];
+  let length_comploments = document.getElementById("length");
+
+  let max_variants = adjectives.length * nouns.length;
+
+  length_comploments.innerHTML = `Зараз можливо ${max_variants} варіантів компліментів`;
+
+  function compliments() {
+    let res = document.getElementById("res");
+    let num = document.task1.number.value;
+
+    if (isNaN(num) || num <= 0) {
+      return res.innerText = "Помилка: введіть число більше 0.";
+    }
+
+    let combos = [];
+    for (let i = 0; i < adjectives.length; i++) {
+      for (let j = 0; j < nouns.length; j++) {
+        combos.push(`Ти ${adjectives[i]} ${nouns[j]}!`);
+      }
+    }
+
+    for (let i = combos.length - 1; i > 0; i--) {
+      let k = Math.floor(Math.random() * (i + 1));
+      [combos[i], combos[k]] = [combos[k], combos[i]];
+    }
+    let result = "<ol>";
+    let selected = combos.slice(0, num);
+    for (let i = 0; i < selected.length; i++) {
+      result += `<li>${selected[i]}</li>`;
+    }
+    result += "</ol>";
+
+    res.innerHTML = result;
+  }
+
+  function cancel() {
+    return res.innerText = "Введення скасовано.";
+  }
+</script>
+
+</body>
+</html>

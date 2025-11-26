@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Гончаров М.О. Задача 2</title>
+  <style>
+    body {
+      background-color: #4e4e4e;
+      color: #cccccc;
+      font-size: 30px;
+    }
+  </style>
+</head>
+<body>
+<a class="button-link" href="index.html">Повернутися до початку</a>
+<p>Задача 2</p>
+<form name="task2" onsubmit="search_letter(); return false;" onreset="cancel()">
+  <label>Введіть рядок:</label>
+  <label>
+    <input type="text" name="text">
+  </label>
+  <input class="btn" type="submit" value="Перевірити">
+  <input class="btn" type="reset" value="Скинути">
+  <span id="res" class="result">Введіть букву для пошуку.</span>
+</form>
+
+<script>
+  function search_letter() {
+    const alphabet_UA = ["а","б","в","г","ґ","д","е","є","ж","з","и","і","ї","й","к","л","м","н","о","п","р","с","т","у","ф","х","ц","ч","ш","щ","ь","ю","я"];
+    const alphabet_EN = ["a","b","c","d","e","f","g","h","i","j","k","l","m","n","o","p","q","r","s","t","u","v","w","x","y","z"];
+    let res = document.getElementById("res")
+    let letter = document.task2.text.value;
+
+    letter = letter.toLowerCase();
+
+    let indexUA = alphabet_UA.indexOf(letter);
+    let indexEN = alphabet_EN.indexOf(letter);
+
+    if (indexUA !== -1) {
+      res.innerHTML = `Буква '${letter}' знайдена в українському алфавіті на ${indexUA+1} позиції.`;
+    } else if (indexEN !== -1) {
+      res.innerHTML = `Letter '${letter}' found in English alphabet at ${indexEN+1} position.`;
+    } else {
+      res.innerHTML = "Така буква відсутня.";
+    }
+  }
+  function cancel() {
+    return res.innerText = "Введення скасовано.";
+  }
+</script>
+</body>
+</html>
